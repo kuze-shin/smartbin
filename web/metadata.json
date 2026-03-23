@@ -1,0 +1,5 @@
+{
+  "name": "SmartBin Laboratory Sum-up",
+  "description": "A minimalist, aesthetic dashboard for monitoring laboratory bin levels and janitor logs.",
+  "requestFramePermissions": []
+}

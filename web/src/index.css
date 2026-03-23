@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --lab-bg: #E4DCC4;
+  --lab-sidebar: #2C3314;
+  --lab-sidebar-hover: #3D4424;
+  --lab-sidebar-active: #4D5434;
+  --lab-text: #2C3314;
+  --lab-muted: #6B705C;
+  --lab-card: #FFFFFF;
+  --lab-table-header: #6B705C;
+  --lab-accent: #E67E22;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.4);
+}
+
+.dark {
+  --lab-bg: #0F1108;
+  --lab-sidebar: #090A05;
+  --lab-sidebar-hover: #15180C;
+  --lab-sidebar-active: #2C3314;
+  --lab-text: #F5F5F0;
+  --lab-muted: #9CA38F;
+  --lab-card: #1A1D0E;
+  --lab-table-header: #9CA38F;
+  --lab-accent: #F39C12;
+  --glass-bg: rgba(26, 29, 14, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@theme {
+  --color-lab-bg: var(--lab-bg);
+  --color-lab-sidebar: var(--lab-sidebar);
+  --color-lab-sidebar-hover: var(--lab-sidebar-hover);
+  --color-lab-sidebar-active: var(--lab-sidebar-active);
+  --color-lab-text: var(--lab-text);
+  --color-lab-muted: var(--lab-muted);
+  --color-lab-card: var(--lab-card);
+  --color-lab-table-header: var(--lab-table-header);
+  --color-accent: var(--lab-accent);
+}
+
+@layer components {
+  .glass-card {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-lab-bg text-lab-text font-sans antialiased;
+}

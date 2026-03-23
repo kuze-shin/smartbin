@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "bin": {
+      "title": "Bin",
+      "description": "A trash bin in the laboratory.",
+      "type": "object",
+      "properties": {
+        "number": { "type": "number" },
+        "level": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "status": { "type": "string", "enum": ["Operational", "Full"] }
+      },
+      "required": ["number", "level", "status"]
+    },
+    "janitorLog": {
+      "title": "Janitor Log",
+      "description": "A log of janitor attendance and assignments.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "assignment": { "type": "string" },
+        "date": { "type": "string" },
+        "timeRange": { "type": "string" },
+        "workHours": { "type": "string" },
+        "attendance": { "type": "string", "enum": ["Present", "Absent"] }
+      },
+      "required": ["name", "assignment", "date", "timeRange", "workHours", "attendance"]
+    },
+    "emptiedLog": {
+      "title": "Emptied Log",
+      "description": "A log of when a trash bin was emptied.",
+      "type": "object",
+      "properties": {
+        "binId": { "type": "string" },
+        "binNumber": { "type": "string" },
+        "location": { "type": "string" },
+        "emptiedAt": { "type": "string", "format": "date-time" },
+        "janitorName": { "type": "string" }
+      },
+      "required": ["binId", "binNumber", "location", "emptiedAt"]
+    }
+  },
+  "firestore": {
+    "/bins": {
+      "schema": "bin",
+      "description": "Collection of bins."
+    },
+    "/janitorLogs": {
+      "schema": "janitorLog",
+      "description": "Collection of janitor logs."
+    },
+    "/emptiedLogs": {
+      "schema": "emptiedLog",
+      "description": "Collection of logs for emptied bins."
+    }
+  }
+}
